@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PINK Travel - Agenție de turism</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fff;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: transparent;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      transition: background-color 0.3s ease-in-out, box-shadow 0.3s;
+    }
+
+    header.scrolled {
+      background-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      font-weight: 700;
+      color: #ff5b9e;
+      font-size: 22px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #ff5b9e;
+      font-weight: 500;
+      font-size: 16px;
+      transition: color 0.3s ease-in-out;
+    }
+
+    nav ul li a:hover {
+      color: #ffd700;
+    }
+
+    .lang {
+      background-color: #ff5b9e;
+      color: white;
+      padding: 6px 14px;
+      border-radius: 50%;
+      font-weight: bold;
+      margin-left: 20px;
+    }
+
+    .despre-companie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 60px 80px;
+  background-color: #f7f7fa;
+}
+
+.despre-companie__content {
+  flex: 1;
+  min-width: 300px;
+}
+
+.despre-companie__content h2 {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #1c1c1c;
+}
+
+.despre-companie__content p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.despre-companie__image-box {
+  flex: 1;
+  min-width: 300px;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.despre-companie__image-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 20px;
+}
+
+.despre-companie__stats {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  gap: 15px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 15px;
+  padding: 12px 18px;
+  color: white;
+  font-family: sans-serif;
+}
+
+.despre-companie__stats div {
+  text-align: center;
+}
+
+.despre-companie__stats strong {
+  display: block;
+  font-size: 20px;
+  color: #fcd3e0;
+}
+
+.despre-companie__stats span {
+  font-size: 14px;
+}
+
+.sectiune-hoteluri {
+  padding: 60px 40px;
+  text-align: center;
+  background-color: #fff;
+}
+
+.sectiune-hoteluri h2 {
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.sectiune-hoteluri p {
+  font-size: 18px;
+  margin-bottom: 40px;
+  color: #555;
+}
+
+.hoteluri-grid {
+   display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+.hotel-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  background: #000;
+  color: white;
+}
+
+.hotel-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.ribbon {
+  position: absolute;
+  top: 10px;
+  left: -40px;
+  background: #ff9ccf;
+  color: white;
+  transform: rotate(-45deg);
+  width: 140px;
+  text-align: center;
+  font-weight: bold;
+  padding: 5px 0;
+  z-index: 10;
+}
+
+.hotel-info {
+  padding: 20px;
+}
+
+.hotel-info h3 {
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+.hotel-info .stars {
+  color: gold;
+  font-size: 18px;
+}
+
+.hotel-info p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.hotel-info .pret {
+  font-size: 16px;
+  margin: 10px 0;
+  color: #81ffd7;
+}
+
+.hotel-info a {
+  background-color: #ff9ccf;
+  color: black;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+    .hero {
+      background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('img home 2.webp');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      color: #fbe5eb;
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      font-weight: bold;
+      line-height: 1.2;
+      margin-bottom: 30px;
+    }
+
+    .hero button {
+      background-color: #f7b6c6;
+      color: #ff0055;
+      font-size: 20px;
+      font-weight: bold;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .hero button:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+section.section {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    padding: 80px 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+section.section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hot-offers {
+    text-align: center;
+    background-color: #ff5b9e;
+    padding: 50px 20px;
+    color: white;
+}
+
+.hot-offers h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.offers-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.offer {
+    background-color: white;
+    color: #ff5b9e;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+    width: 250px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.offer:hover {
+    transform: scale(1.05);
+}
+
+.offer h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.offer img {
+    width: 100%;
+    height: 160px; 
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.top-destinatii {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.top-destinatii .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.top-destinatii .header h2 {
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+.top-destinatii .header p {
+  color: #555;
+  margin: 0;
+}
+
+.btn-vezi-toate {
+  border: 2px solid #ec4899;
+  color: #000;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-vezi-toate:hover {
+  background-color: #ec4899;
+  color: white;
+}
+
+.grid-destinatii {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  height: 250px;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 15px;
+  color: white;
+  font-size: 18px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.card .nume {
+  font-weight: bold;
+  font-size: 22px;
+}
+
+.card .pret {
+  align-self: flex-end;
+  background-color: rgba(0,0,0,0.5);
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.transport-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 80px;
+  gap: 40px;
+  background-color: #f8f9fb;
+  flex-wrap: wrap;
+}
+
+.transport-content {
+  flex: 1;
+  min-width: 300px;
+}
+
+.transport-content h2 {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #1c1c1c;
+}
+
+.transport-content p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.transport-image-box {
+  flex: 1;
+  position: relative;
+  min-width: 300px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.transport-image-box img {
+  width: 100%;
+  border-radius: 20px;
+}
+
+.transport-stats {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  gap: 15px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 15px;
+  padding: 10px 15px;
+  color: white;
+  font-family: sans-serif;
+}
+
+.transport-stats div {
+  text-align: center;
+}
+
+.transport-stats strong {
+  display: block;
+  font-size: 20px;
+  color: #aef0f1;
+}
+
+.transport-stats span {
+  font-size: 14px;
+}
+
+.contact-offer {
+  background: url('background.jpg') no-repeat center/cover;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  color: #fff;
+}
+
+.contact-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  gap: 40px;
+  width: 100%;
+}
+
+.contact-text {
+  flex: 1;
+  min-width: 300px;
+}
+
+.contact-text h2 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.contact-text p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.contact-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(0, 0, 0, 0.3);
+  padding: 10px;
+  border-radius: 10px;
+  max-width: 400px;
+}
+
+.contact-note .avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.contact-note .phone-icon {
+  font-size: 22px;
+  margin-right: 5px;
+}
+
+.contact-form {
+  background-color: #fff;
+  color: #000;
+  border-radius: 20px;
+  padding: 30px;
+  flex: 1;
+  min-width: 320px;
+  max-width: 500px;
+}
+
+.contact-form h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.contact-form label {
+  display: block;
+  margin-bottom: 15px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #f9fafb;
+}
+
+.contact-form button {
+  margin-top: 10px;
+  width: 100%;
+  background-color: #f9a8d4;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.contact-form button:hover {
+  background-color: #ec4899;
+  color: #fff;
+}
+
+footer {
+  text-align: center;
+  padding: 20px; background-color: #f5f5f5;
+  color: #888;
+  font-size: 14px;
+}
+
+.site-footer {
+  background-color: #1f2937;
+  color: #f3f4f6;
+  padding: 40px 20px 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+  gap: 30px;
+}
+
+.footer-container > div {
+  flex: 1 1 250px;
+}
+
+.footer-brand h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #ec4899;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: #f3f4f6;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #ec4899;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  border-top: 1px solid #374151;
+  padding-top: 15px;
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+@media (max-width: 1024px) {
+  .hoteluri-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid-destinatii {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .offers-container {
+    flex-wrap: wrap;
+  }
+
+  .offer {
+    flex: 1 1 calc(33.33% - 20px);
+  }
+
+  .transport-section {
+    flex-direction: column;
+  }
+
+  .transport-content,
+  .transport-image-box {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .hero button {
+    font-size: 18px;
+    padding: 12px 25px;
+  }
+
+  header {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 15px 20px;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .hoteluri-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-destinatii {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .offers-container {
+    flex-direction: column;
+  }
+
+  .offer {
+    flex: 1 1 100%;
+  }
+
+  .transport-stats {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .transport-stats div {
+    margin-right: 0;
+  }
+
+  .footer-brand h3 {
+    font-size: 1.5rem; 
+  }
+
+  .burger-menu {
+    cursor: pointer;
+    font-size: 1.8rem;
+    user-select: none;
+  }
+
+ .burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 25px;
+    height: 20px;
+    cursor: pointer;
+  }
+
+  .burger span {
+    display: block;
+    height: 3px;
+    background-color: #333;
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  #main-nav {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    z-index: 10;
+    text-align: center;
+    border-top: 1px solid #ddd;
+  }
+
+  #main-nav ul {
+    flex-direction: column;
+    padding: 15px 0;
+    margin: 0;
+    gap: 15px;
+  }
+
+  #main-nav.show {
+    display: flex;
+    flex-direction: column;
+  }
+
+  nav ul li a {
+    padding: 10px 0;
+    display: block;
+  }
+
+  .lang {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+  }
+
+   .burger-menu {
+    display: none;
+  }
+
+  nav ul,
+  .footer-links ul {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .hoteluri-grid,
+  .grid-destinatii {
+    grid-template-columns: 1fr;
+  }
+
+  .offer {
+    flex: 1 1 100%;
+  }
+
+  .btn-vezi-toate {
+    display: block;
+    margin-top: 15px;
+  }
+
+  .top-destinatii .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+  </style>
+</head>
+<body>
+
+<header id="main-header" class="burger-menu" id="burger-menu">
+<div class="logo"><a href="PinkTravel.html#principala"><img src="logo.png" alt=""></a></div>
+  <nav>
+    <ul>
+      <li><a href="PinkTravel.html#despre-companie">Despre noi</a></li>
+      <li><a href="PinkTravel.html#destinatii">Destinații</a></li>
+      <li><a href="PinkTravel.html#sectiune-hoteluri">Hoteluri</a></li>
+      <li><a href="PinkTravel.html#transport-section">Transport</a></li>
+      <li><a href="PinkTravel.html#contact-form">Contacte</a></li>
+    </ul>
+  </nav>
+  <div class="lang">RO</div>
+</header>
+
+
+
+<section id="principala" class="hero">
+  <h1>Hai să creăm<br>amintiri noi!</h1>
+  <button onclick="scrollToContact()">Trimite un mesaj</button>
+</section>
+
+<section class="despre-companie" id="despre-companie">
+  <div class="despre-companie__content">
+    <h2>Misiunea noastră</h2>
+    <p>
+      La Pink Travel, credem că fiecare călătorie trebuie să fie o experiență memorabilă. Misiunea noastră este să oferim servicii de calitate, accesibile și personalizate pentru fiecare client. Ne angajăm să fim alături de tine în fiecare pas, de la planificare până la întoarcere, astfel încât vacanța ta să fie perfectă și fără griji.
+    </p>
+  </div>
+  <div class="despre-companie__image-box">
+    <img src="travel.webp" alt="Echipa Pink Travel" />
+    <div class="despre-companie__stats">
+      <div><strong>100%</strong><span>dedicare</span></div>
+      <div><strong>15+</strong><span>parteneri internaționali</span></div>
+      <div><strong>24/7</strong><span>suport clienți</span></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="destinatii">
+  <h2>Destinații de vis</h2>
+  <p>Descoperă cele mai populare locuri de vacanță din Europa, Asia și America Latină.</p>
+</section>
+<section class="hot-offers">
+    <h2>Cele mai hot oferte</h2>
+    <div class="offers-container">
+        <div class="offer">
+            <h3>🧘‍♀️🩴⛱️ Marvida Family Eco 5</h3>
+            <img src="destinatia1.jpg" alt="">
+            <p>Data: 05.10.2025</p>
+            <p>Preț: <strong>€895</strong></p>
+        </div>
+        <div class="offer">
+            <h3>🏖️ Azur One Eleven Hotel 5★</h3>
+            <img src="destinatia2.jpg" alt="">
+            <p>Data: 05.10.2025</p>
+            <p>Preț: <strong>€615</strong></p>
+        </div>
+        <div class="offer">
+            <h3> ATHINA PALACE RESORT & SPA HOTEL ⭐⭐⭐⭐⭐</h3>
+            <img src="destinatia3.jpg" alt="">
+            <p>Data: 20.09.2025</p>
+            <p>Preț: <strong>€572</strong></p>
+        </div>
+        <div class="offer">
+            <h3>MIRAGE PARK RESORT 5★</h3>
+            <img src="destinatia4.jpg" alt="">
+            <p>Data: 05.10.2025</p>
+            <p>Preț: <strong>€835</strong></p>
+        </div>
+    </div>
+    <section class="top-destinatii">
+        <div class="header">
+          <div>
+            <h2>Top Destinații 🌴</h2>
+            <p>Planifică-ți o vacanță de neuitat în cele mai frumoase plaje!</p>
+          </div>
+          <a href="#" class="btn-vezi-toate">Descoperă toate ➤</a>
+        </div>
+      
+        <div class="grid-destinatii">
+          <div class="card" style="background-image: url('grecia.jpg');">
+            <span class="nume">Grecia</span>
+            <span class="pret">de la <strong>€379</strong></span>
+          </div>
+          <div class="card" style="background-image: url('cipru.jpg');">
+            <span class="nume">Cipru</span>
+            <span class="pret">de la <strong>€499</strong></span>
+          </div>
+          <div class="card" style="background-image: url('egipt.webp');">
+            <span class="nume">Egipt</span>
+            <span class="pret">de la <strong>€519</strong></span>
+          </div>
+          <div class="card" style="background-image: url('albania.jpeg');">
+            <span class="nume">Albania</span>
+            <span class="pret">de la <strong>€350</strong></span>
+          </div>
+          <div class="card" style="background-image: url('finlanda.jpg');">
+            <span class="nume">Finlanda</span>
+            <span class="pret">de la <strong>€139</strong></span>
+          </div>
+          <div class="card" style="background-image: url('turcia.jpg');">
+            <span class="nume">Turcia</span>
+            <span class="pret">de la <strong>€339</strong></span>
+          </div>
+          <div class="card" style="background-image: url('muntenegru.jpg');">
+            <span class="nume">Muntenegru</span>
+            <span class="pret">de la <strong>€439</strong></span>
+          </div>
+          <div class="card" style="background-image: url('UAE.webp');">
+            <span class="nume">UAE</span>
+            <span class="pret">de la <strong>€1139</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="transport-section" id="transport-section">
+  <div class="transport-content">
+    <h2>Găsim transportul dorit pentru tine</h2>
+    <p>
+      Cu Pink Travel, călătoria începe fără griji. Ne spui unde vrei să ajungi, iar noi îți găsim transportul ideal – zbor, autocar sau transfer privat – fără costuri suplimentare. E simplu, rapid și sigur.
+    </p>
+  </div>
+  <div class="transport-image-box">
+    <img src="transport.jpg" alt="Transport Pink Travel" />
+    <div class="transport-stats">
+      <div><strong>1000+</strong><span>rezervări efectuate</span></div>
+      <div><strong>24/7</strong><span>asistență</span></div>
+      <div><strong>0</strong><span>comisioane ascunse</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sectiune-hoteluri" id="sectiune-hoteluri">
+  <h2 style="color:#111;">Alege Hotelul</h2>
+  <p><b>Rezervați hotelul dorit fără a achita în plus!</b></p>
+
+  <div class="hoteluri-grid">
+
+    <div class="hotel-card">
+      <div class="ribbon">HOT OFFER</div>
+      <img src="hotel1.jpg" alt="Albatros Laguna Vista Beach">
+      <div class="hotel-info">
+        <div class="stars">★★★★★</div>
+        <h3>Albatros Laguna Vista Beach</h3>
+        <p>Egipt, Sharm El Sheikh</p>
+        <p>05.10.2025</p>
+        <p class="pret">de la <strong>€895</strong></p>
+        <a href="#">Detalii</a>
+      </div>
+    </div>
+
+    <div class="hotel-card">
+      <div class="ribbon">HOT OFFER</div>
+      <img src="hotel2.jpg" alt="Regency Plaza Aqua Park">
+      <div class="hotel-info">
+        <div class="stars">★★★★☆</div>
+        <h3>Regency Plaza Aqua Park</h3>
+        <p>Egipt, Sharm El Sheikh</p>
+        <p>05.10.2025</p>
+        <p class="pret">de la <strong>€615</strong></p>
+        <a href="#">Detalii</a>
+      </div>
+    </div>
+
+    <div class="hotel-card">
+      <div class="ribbon">HOT OFFER</div>
+      <img src="hotel3.jpg" alt="Island View Resort">
+      <div class="hotel-info">
+        <div class="stars">★★★★★</div>
+        <h3>Island View Resort</h3>
+        <p>Egipt, Sharm El Sheikh</p>
+        <p>20.09.2025</p>
+        <p class="pret">de la <strong>€572</strong></p>
+        <a href="#">Detalii</a>
+      </div>
+    </div>
+
+    <div class="hotel-card">
+      <div class="ribbon">HOT OFFER</div>
+      <img src="hotel4.jpg" alt="Baron Resort">
+      <div class="hotel-info">
+        <div class="stars">★★★★★</div>
+        <h3>Baron Resort</h3>
+        <p>Egipt, Hurghada</p>
+        <p>12.10.2025</p>
+        <p class="pret">de la <strong>€799</strong></p>
+        <a href="#">Detalii</a>
+      </div>
+    </div>
+
+    <div class="hotel-card">
+      <div class="ribbon">HOT OFFER</div>
+      <img src="hotel5.jpg" alt="Sunrise Holidays Resort">
+      <div class="hotel-info">
+        <div class="stars">★★★★☆</div>
+        <h3>Sunrise Holidays Resort</h3>
+        <p>Egipt, Hurghada</p>
+        <p>18.09.2025</p>
+        <p class="pret">de la <strong>€670</strong></p>
+        <a href="#">Detalii</a>
+      </div>
+    </div>
+
+    <div class="hotel-card">
+      <div class="ribbon">HOT OFFER</div>
+      <img src="hotel6.jpg" alt="Pickalbatros Citadel">
+      <div class="hotel-info">
+        <div class="stars">★★★★★</div>
+        <h3>Pickalbatros Citadel</h3>
+        <p>Egipt, Hurghada</p>
+        <p>01.10.2025</p>
+        <p class="pret">de la <strong>€820</strong></p>
+        <a href="#">Detalii</a>
+      </div>
+    </div>
+
+    <div class="hotel-card">
+      <div class="ribbon">HOT OFFER</div>
+      <img src="hotel7.jpg" alt="Steigenberger Makadi">
+      <div class="hotel-info">
+        <div class="stars">★★★★☆</div>
+        <h3>Steigenberger Makadi</h3>
+        <p>Egipt, Makadi Bay</p>
+        <p>22.09.2025</p>
+        <p class="pret">de la <strong>€745</strong></p>
+        <a href="#">Detalii</a>
+      </div>
+    </div>
+
+    <div class="hotel-card">
+      <div class="ribbon">HOT OFFER</div>
+      <img src="hotel8.jpg" alt="Jaz Makadi Oasis">
+      <div class="hotel-info">
+        <div class="stars">★★★★☆</div>
+        <h3>Jaz Makadi Oasis</h3>
+        <p>Egipt, Makadi Bay</p>
+        <p>27.09.2025</p>
+        <p class="pret">de la <strong>€698</strong></p>
+        <a href="#">Detalii</a>
+      </div>
+    </div>
+
+    <div class="hotel-card">
+      <div class="ribbon">HOT OFFER</div>
+      <img src="hotel9.jpg" alt="Jaz Aquamarine Resort">
+      <div class="hotel-info">
+        <div class="stars">★★★★★</div>
+        <h3>Jaz Aquamarine Resort</h3>
+        <p>Egipt, Hurghada</p>
+        <p>29.09.2025</p>
+        <p class="pret">de la <strong>€880</strong></p>
+        <a href="#">Detalii</a>
+      </div>
+    </div>
+
+    <div class="hotel-card">
+      <div class="ribbon">HOT OFFER</div>
+      <img src="hotel10.jpg" alt="Titanic Palace Resort">
+      <div class="hotel-info">
+        <div class="stars">★★★★☆</div>
+        <h3>Titanic Palace Resort</h3>
+        <p>Egipt, Hurghada</p>
+        <p>15.10.2025</p>
+        <p class="pret">de la <strong>€699</strong></p>
+        <a href="#">Detalii</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+      
+</section>
+<section class="section" id="contact">
+    <h2>Contactează-ne</h2>
+    <p>Suntem aici pentru a-ți transforma vacanța în realitate!</p>
+    <p>060563652</p>
+    <section class="contact-offer">
+        <div class="contact-content">
+          <div class="contact-text">
+            <h2>Planifici vara cu <br> <strong>Pink Travel?</strong></h2>
+            <p>Scrie-ne sau sună-ne, iar noi îți vom oferi cele mai bune oferte!</p>
+            <div class="contact-note">
+              <div>
+                <i class="phone-icon">📞</i>
+                <span>Lasă datele tale de contact și reprezentantul nostru te va apela în câteva secunde!</span>
+              </div>
+            </div>
+          </div>1
+<form class="contact-form" id="contact-form" method="POST" action="https://formspree.io/f/mwpbbvwj">
+  <h3>Vreau ofertă! 🥰</h3>
+
+  <label>Nume, prenume*<br>
+    <input type="text" name="nume" placeholder="Nume, prenume" required>
+  </label>
+
+  <label>Adresa de email<br>
+    <input type="email" name="_replyto" placeholder="Adresa de email">
+  </label>
+
+  <label>Telefon*<br>
+    <input type="tel" name="telefon" placeholder="078 123 456" required>
+  </label>
+
+  <label>Mesaj<br>
+    <textarea name="mesaj" rows="4" placeholder="Mesaj"></textarea>
+  </label>
+
+  <button type="submit">Trimite</button>
+
+  <p id="success-message" style="display:none; color:green; font-weight:bold; margin-top:10px;">
+    ✅ Mesajul a fost trimis cu succes!
+  </p>
+</form>
+        </div>
+      </section>
+  </section>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+          <div class="footer-brand">
+            <h3>Pink Travel</h3>
+            <p>Descoperă lumea alături de noi. Oferim vacanțe de vis la prețuri accesibile.</p>
+          </div>
+      
+          <div class="footer-links">
+            <h4>Linkuri utile</h4>
+            <ul>
+      <li><a href="PinkTravel.html#despre-companie">Despre noi</a></li>
+      <li><a href="PinkTravel.html#destinatii">Destinații</a></li>
+      <li><a href="PinkTravel.html#sectiune-hoteluri">Hoteluri</a></li>
+      <li><a href="PinkTravel.html#transport-section">Transport</a></li>
+      <li><a href="PinkTravel.html#contact-form">Contacte</a></li>
+    </ul>
+          </div>
+      
+          <div class="footer-contact">
+            <h4>Contact</h4>
+            <p><strong>Telefon:</strong> +373 60 123 456</p>
+            <p><strong>Email:</strong> contact@pinktravel.md</p>
+            <p><strong>Adresa:</strong> Chișinău, str. Vacanței 12</p>
+          </div>
+        </div>
+      
+        <div class="footer-bottom">
+          <p>&copy; 2025 Pink Travel. Toate drepturile rezervate.</p>
+        </div>
+      </footer>
+      
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const sections = document.querySelectorAll(".section");
+
+    const reveal = () => {
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.85) {
+          section.classList.add("visible");
+        }
+      });
+    };
+
+    window.addEventListener("scroll", reveal);
+    reveal();
+  });
+
+  function scrollToContact() {
+    const contact = document.getElementById("contact");
+    contact.scrollIntoView({ behavior: "smooth" });
+  }
+
+  window.addEventListener("scroll", () => {
+    const header = document.getElementById("main-header");
+    header.classList.toggle("scrolled", window.scrollY > 50);
+  });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const offers = document.querySelectorAll(".offer");
+
+    offers.forEach((offer) => {
+        offer.style.opacity = "0";
+        offer.style.transform = "translateY(20px)";
+    });
+
+    const revealOffers = () => {
+        offers.forEach((offer, index) => {
+            setTimeout(() => {
+                offer.style.opacity = "1";
+                offer.style.transform = "translateY(0)";
+                offer.style.transition = "opacity 0.6s, transform 0.6s";
+            }, index * 200);
+        });
+    };
+
+    window.addEventListener("scroll", revealOffers);
+});
+
+
+  const form = document.getElementById('contact-form');
+  const successMessage = document.getElementById('success-message');
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault(); // Previne trimiterea clasică
+    const data = new FormData(form);
+
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+      form.reset(); 
+      successMessage.style.display = 'block';
+    } else {
+      alert("⚠️ A apărut o eroare. Încearcă din nou mai târziu.");
+    }
+  });
+
+
+  const burger = document.getElementById('burger-menu');
+  const nav = document.getElementById('main-nav');
+
+  burger.addEventListener('click', () => {
+    nav.classList.toggle('show');
+  });
+
+
+</script>
+
+</body>
+</html> 
